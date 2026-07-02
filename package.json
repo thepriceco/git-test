@@ -1,0 +1,13 @@
+{
+  "name": "website-chatbot",
+  "version": "1.0.0",
+  "description": "Cloudflare Workers AI chatbot for websites",
+  "private": true,
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^3.0.0"
+  }
+}

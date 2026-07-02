@@ -1,0 +1,47 @@
+name = "website-chatbot"
+main = "src/index.js"
+compatibility_date = "2024-01-01"
+
+# ── Cloudflare Workers AI ────────────────────────────────────────────────────
+[ai]
+binding = "AI"
+
+# ── Static assets (Pages-style serving) ─────────────────────────────────────
+[assets]
+directory = "public"
+
+# ── D1 Database – persistent chat history & sessions ────────────────────────
+[[d1_databases]]
+binding = "DB"
+database_name = "chatbot-db"
+database_id = "YOUR_D1_DATABASE_ID"   # replace after: wrangler d1 create chatbot-db
+
+# ── KV Namespace – ephemeral session state / rate-limit counters ─────────────
+[[kv_namespaces]]
+binding = "SESSIONS"
+id = "YOUR_KV_NAMESPACE_ID"           # replace after: wrangler kv namespace create SESSIONS
+
+# ── Analytics Engine – custom event tracking ────────────────────────────────
+[[analytics_engine_datasets]]
+binding = "ANALYTICS"
+dataset = "chatbot_events"
+
+# ── Environment variables ────────────────────────────────────────────────────
+[vars]
+# AI Gateway ID (create at dash.cloudflare.com > AI > AI Gateway)
+AI_GATEWAY_ID = "YOUR_AI_GATEWAY_ID"
+# Your Cloudflare Account ID (dash.cloudflare.com > right sidebar)
+CF_ACCOUNT_ID = "YOUR_ACCOUNT_ID"
+ENVIRONMENT = "production"
+
+# ── Observability – enable built-in Workers Logpush & tail workers ───────────
+[observability]
+enabled = true
+head_sampling_rate = 1  # log 100% of requests
+
+# ── Local dev overrides ──────────────────────────────────────────────────────
+[env.dev]
+[env.dev.vars]
+ENVIRONMENT = "development"
+AI_GATEWAY_ID = "YOUR_AI_GATEWAY_ID"
+CF_ACCOUNT_ID = "YOUR_ACCOUNT_ID"
